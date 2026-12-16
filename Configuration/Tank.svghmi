@@ -1,0 +1,38 @@
+<!DOCTYPE svg PUBLIC "-//SIEMENS//DTD SVG 1.0 TIA-HMI//EN" "http://tia.siemens.com/graphics/svg/1.4/dtd/svg14-hmi.dtd">
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:hmi-bind--xlink="http://svg.siemens.com/hmi/bind/xlink/"
+    xmlns:hmi="http://svg.siemens.com/hmi/"
+    xmlns:hmi-bind="http://svg.siemens.com/hmi/bind/"
+    xmlns:hmi-element="http://svg.siemens.com/hmi/element/"
+    xmlns:hmi-feature="http://svg.siemens.com/hmi/feature/"
+    xmlns:hmi-animations="http://svg.siemens.com/hmi/animations/"
+    xmlns:hmi-event="http://svg.siemens.com/hmi/event/"
+    viewBox="0 0 428 877"
+    preserveAspectRatio="none">
+
+    <hmi:self performanceClass="L" version="1.0.0" name="extended.Tank" displayName="Tank" type="widget">
+        <hmi:paramDef name="OutlineColor" type="HmiColor" two-way="false" default="0xFF9E9E9E"/>
+        <hmi:paramDef name="FillLevelColor" type="HmiColor" two-way="false" default="0xFF71ACD7"/>
+        <hmi:paramDef name="Value" type="number" two-way="false" default="0"/>
+        <hmi:paramDef name="Icon" type="enum" two-way="false" default="2">
+            <hmi:enum-member name="NoIcon" value="0"/>
+            <hmi:enum-member name="InfoIcon" value="1"/>
+            <hmi:enum-member name="WarningIcon" value="2"/>
+        </hmi:paramDef>
+        <hmi:paramDef name="ShowValue" type="boolean" two-way="false" default="true"/>
+    </hmi:self>
+    <defs>
+        <hmi:localDef name="CalculatedFillHeight" type="number" hmi-bind:value="{{ Converter.Bounds(ParamProps.Value / 100, 0.0, 1.0) * 694.33 }}"/>
+    </defs>
+    <g id="graphic">
+        <path id="outline" d="M11 80.67C11 43.3 41.296 13 78.668 13H349.33C386.7 13 417 43.3 417 80.67v717.66c0 37.37-30.3 67.67-67.67 67.67H78.668C41.296 866 11 835.7 11 798.33Z" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="21.771" fill="none" hmi-bind:stroke="{{Converter.RGBA(ParamProps.OutlineColor)}}"/>
+        <path id="info" d="M313 34.67c-45.5 0-82.333 36.83-82.333 82.33S267.5 199.33 313 199.33s82.33-36.83 82.33-82.33S358.5 34.67 313 34.67m-4.333 21.66c6.067 0 10.833 4.77 10.833 10.84 0 6.06-4.766 10.83-10.833 10.83s-10.834-4.77-10.834-10.83c0-6.07 4.767-10.84 10.834-10.84m26 121.34h-43.334v-13H306.5v-65h-13v-13h26v78h15.167z" fill="blue" hmi-bind:display="{{eq(ParamProps.Icon, 1) ? 'inline' : 'none'}}"/>
+        <path id="warning" d="M405.3 173.33 320.583 26c-3.25-5.85-11.7-5.85-14.95 0L220.7 173.33c-3.25 5.85.867 13 7.584 13H397.72c6.71 0 10.83-7.15 7.58-13M306.5 60.67h13v75.83h-13zm6.5 106.16c-6.067 0-10.833-4.76-10.833-10.83s4.766-10.83 10.833-10.83 10.833 4.76 10.833 10.83-4.766 10.83-10.833 10.83" fill="orange" hmi-bind:display="{{eq(ParamProps.Icon, 2) ? 'inline' : 'none'}}"/>
+        <rect id="filllevel" x="49" y="104" width="75" hmi-bind:height="{{LocalProps.CalculatedFillHeight}}" hmi-bind:fill="{{Converter.RGBA(ParamProps.FillLevelColor)}}" transform="rotate(180 86.5 451.165)"/>
+        <text font-family="Arial" text-anchor="end" font-weight="300" font-size="83" id="value" x="400" y="743" hmi-bind:display="{{eq(ParamProps.ShowValue, true) ? 'inline' : 'none'}}" hmi-bind:fill="{{Converter.RGBA(ParamProps.OutlineColor)}}">
+            <hmi:text hmi-bind:value="{{ Converter.FormatPattern( ParamProps.Value, '{I}' ) }}"/>
+        </text>
+    </g>
+</svg>

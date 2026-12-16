@@ -1,0 +1,13 @@
+{
+    "files.readonlyInclude": {
+        "System/**": true,
+        "**/device.test.yml": true,
+        "**/device.yml": true,
+        "**/id.ile.yml": true,
+        "**/*.bak": true,
+        "**/library.yml": true,
+        "**/test.device.yml": true,
+        "**/test.library.yml": true,
+        "**/.bak": true
+    }
+}

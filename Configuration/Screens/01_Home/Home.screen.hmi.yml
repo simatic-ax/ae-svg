@@ -1,0 +1,1124 @@
+#Version: 2.0
+
+Screens:
+  Home:
+    Width: 800
+    Height: 600
+    BackColor: 0xFF3E435A
+    ValueConverters:
+      CalculatedIcon:
+        ConditionType: Expression
+        Entries:
+          Condition1:
+            ObjectType: SimpleValueConverterEntry
+            Condition AS String: '{1} < 30'
+            Value AS Int: 0
+          Condition2:
+            ObjectType: SimpleValueConverterEntry
+            Condition AS String: '{1} >= 30 AND {1} < 85'
+            Value AS Int: 1
+          Condition3:
+            ObjectType: SimpleValueConverterEntry
+            Condition AS String: '{1} >= 85'
+            Value AS Int: 2
+    Layers: 
+      Layers_1:
+        Items:
+          TankSVG:
+            ObjectType: CustomWidgetContainer
+            ContainedType: tanksvg
+            Top: 226
+            Left: 42
+            Width: 144
+            Height: 305
+            Dynamics:
+              Dynamics_1:
+                ObjectType: TagDynamic
+                Tag: MyTankLevel
+                Direction: biDirectional
+                Property: .Properties.Value#Value
+              ExprDynamic_1:
+                ObjectType: ExpressionDynamic
+                Tags:
+                - MyTankLevel
+                Property: .Properties.Icon#Value
+                ValueConverter: '@local::CalculatedIcon'
+          Header:
+            ObjectType: Rectangle
+            Height: 72
+            Width: 820
+            Left: 0
+            Top: 0
+            BackColor: 0xFF202035
+          TxtWelcome:
+            ObjectType: Text
+            Height: 40
+            Width: 700
+            Text: MyTextLibrary.Welcome
+            Left: 13
+            Top: 16
+            ForeColor: 0xFFDDDCDC
+            HorizontalTextAlignment: Left
+            Font:
+              Description: HmiScreenItemsFontLibrary.title
+          Content_Board:
+            ObjectType: Rectangle
+            Height: 100
+            Width: 276
+            Left: 260
+            Top: 96
+            BorderColor: 0xFF7D7D85
+            BackColor: 0xFF202035
+            Corners:
+              BottomLeftRadius: 10
+              TopLeftRadius: 10
+              BottomRightRadius: 10
+              TopRightRadius: 10
+          TxtWaterLevel:
+            ObjectType: Text
+            Height: 40
+            Width: 97
+            Text: MyTextLibrary.WaterLevel
+            Left: 287
+            Top: 140
+            HorizontalTextAlignment: Left
+            ForeColor: 0xFFDDDCDC
+            Font:
+              Description: HmiScreenItemsFontLibrary.normaltext
+          Line_1:
+            ObjectType: Line
+            Height: 0
+            Width: 276
+            X2: 276
+            Y2: 0
+            Left: 260
+            Top: 130
+            X1: 0
+            Y1: 0
+            LineColor: 0xFFDDDCDC
+          InputWaterLevel:
+            ObjectType: IOField
+            Height: 37
+            Width: 102
+            Left: 405
+            Top: 141
+            Dynamics:
+              TagDynamic_1:
+                ObjectType: TagDynamic
+                Property: .#ProcessValue
+                Direction: biDirectional
+                Indirect: False
+                Tag: MyTankLevel
+          TxtAppControl:
+            ObjectType: Text
+            Height: 40
+            Width: 154
+            Text: MyTextLibrary.AppControl
+            Left: 321
+            Top: 95
+            HorizontalTextAlignment: Center
+            ForeColor: 0xFFDDDCDC
+            Font:
+              Description: HmiScreenItemsFontLibrary.normaltext
+          AlarmControl_1:
+            ObjectType: AlarmControl
+            Height: 305
+            StyleItemClass: HmiAlarmControl
+            Width: 570
+            Left: 208
+            Top: 226
+            AlarmView:
+              Columns:
+                ID:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ID
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ID
+                Name:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Name
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Name
+                Class:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Class
+                  Visible: True
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Class
+                Priority:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Priority
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Priority
+                Group:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Group
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Group
+                Origin:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Origin
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Origin
+                Area:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Area
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Area
+                Comments:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Comments
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Comments
+                Information:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Information
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Information
+                LoopInAlarm:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: LoopInAlarm
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.LoopInAlarm
+                EventText:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: EventText
+                  Visible: True
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.EventText
+                AlarmText1:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AlarmText1
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText1
+                AlarmText2:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AlarmText2
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText2
+                AlarmText3:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AlarmText3
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText3
+                AlarmText4:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AlarmText4
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText4
+                AlarmText5:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AlarmText5
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText5
+                AlarmText6:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AlarmText6
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText6
+                AlarmText7:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AlarmText7
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText7
+                AlarmText8:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AlarmText8
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText8
+                AlarmText9:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AlarmText9
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText9
+                AlarmState:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AlarmState
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmState
+                ModificationTime:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ModificationTime
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ModificationTime
+                RaiseTime:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: RaiseTime
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.RaiseTime
+                AcknowledgeTime:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AcknowledgeTime
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AcknowledgeTime
+                ClearTime:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ClearTime
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ClearTime
+                ResetTime:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ResetTime
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ResetTime
+                SuppressionState:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: SuppresionsState
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.SuppressionState
+                EscalationLevel:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: EscalationLevel
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.EscalationLevel
+                Context:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Context
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Context
+                Duration:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Duration
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Duration
+                AcknowledgmentState:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: AcknowledgmentState
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AcknowledgmentState
+                Value:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: Value
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Value
+                ValueQuality:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ValueQuality
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ValueQuality
+                ValueLimit:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ValueLimit
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ValueLimit
+                HostName:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: HostName
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.HostName
+                UserName:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: UserName
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.UserName
+                ProcessValue1:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ProcessValue1
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue1
+                ProcessValue2:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ProcessValue2
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue2
+                ProcessValue3:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ProcessValue3
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue3
+                ProcessValue4:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ProcessValue4
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue4
+                ProcessValue5:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ProcessValue5
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue5
+                ProcessValue6:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ProcessValue6
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue6
+                ProcessValue7:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ProcessValue7
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue7
+                ProcessValue8:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ProcessValue8
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue8
+                ProcessValue9:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ProcessValue9
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue9
+                ProcessValue10:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ProcessValue10
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue10
+                ClassSymbol:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: ClassSymbol
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ClassSymbol
+                StateText:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: StateText
+                  Visible: True
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.StateText
+                GroupID:
+                  ObjectType: AlarmColumnPart
+                  AlarmBlock: GroupID
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.GroupID
+            AlarmStatisticsView:
+              Columns:
+                GroupID:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Group
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.GroupID
+                ID:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ID
+                  Visible: True
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ID
+                Name:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Name
+                  Visible: True
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Name
+                AlarmClass:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Class
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Class
+                Priority:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Priority
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Priority
+                Group:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Group
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Group
+                Origin:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Origin
+                  Visible: True
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Origin
+                Area:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Area
+                  Visible: True
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Area
+                Comments:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Comments
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Comments
+                Information:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Information
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Information
+                LoopInAlarm:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: LoopInAlarm
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.LoopInAlarm
+                EventText:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: EventText
+                  Visible: True
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.EventText
+                AlarmText1:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AlarmText1
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText1
+                AlarmText2:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AlarmText2
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText2
+                AlarmText3:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AlarmText3
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText3
+                AlarmText4:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AlarmText4
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText4
+                AlarmText5:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AlarmText5
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText5
+                AlarmText6:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AlarmText6
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText6
+                AlarmText7:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AlarmText7
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText7
+                AlarmText8:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AlarmText8
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText8
+                AlarmText9:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AlarmText9
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmText9
+                AlarmState:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AlarmState
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AlarmState
+                ModificationTime:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ModificationTime
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ModificationTime
+                RaiseTime:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: RaiseTime
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.RaiseTime
+                AcknowledgeTime:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AcknowledgeTime
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AcknowledgeTime
+                ClearTime:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ClearTime
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ClearTime
+                ResetTime:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ResetTime
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ResetTime
+                SuppressionState:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: SuppressionState
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.SuppressionState
+                EscalationLevel:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: EscalationLevel
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.EscalationLevel
+                Context:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Context
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Context
+                Duration:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Duration
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Duration
+                AcknowledgmentState:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AcknowledgmentState
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AcknowledgmentState
+                Value:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Value
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Value
+                ValueQuality:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ValueQuality
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ValueQuality
+                ValueLimit:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ValueLimit
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ValueLimit
+                TagName:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: TagName
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.TagName
+                Computer:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Computer
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Computer
+                User:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: User
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.User
+                ProcessValue1:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ProcessValue1
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue1
+                ProcessValue2:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ProcessValue2
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue2
+                ProcessValue3:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ProcessValue3
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue3
+                ProcessValue4:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ProcessValue4
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue4
+                ProcessValue5:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ProcessValue5
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue5
+                ProcessValue6:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ProcessValue6
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue6
+                ProcessValue7:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ProcessValue7
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue7
+                ProcessValue8:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ProcessValue8
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue8
+                ProcessValue9:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ProcessValue9
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue9
+                ProcessValue10:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ProcessValue10
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ProcessValue10
+                ClassSymbol:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: ClassSymbol
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.ClassSymbol
+                StateText:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: StateText
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.StateText
+                AverageRaisedRaised:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AverageRaisedRaised
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AverageRaisedRaised
+                AverageRaisedCleared:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AverageRaisedCleared
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AverageRaisedCleared
+                AverageRaisedAcknowledged:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: AverageRaisedAcknowledged
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.AverageRaisedAcknowledged
+                Frequency:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: Frequency
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.Frequency
+                SumRaisedRaised:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: SumRaisedRaised
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.SumRaisedRaised
+                SumRaisedCleared:
+                  ObjectType: AlarmStatisticColumnPart
+                  AlarmStatisticBlock: SumRaisedCleared
+                  Visible: False
+                  Width: 100
+                  Header:
+                    Text: PredefinedScreenItemHeaders.SumRaisedCleared
+            ToolBar:
+              Elements:
+                ShowActiveAlarms:
+                  ObjectType: ControlBarToggleSwitchPart
+                  Mapping: ShowActiveAlarms
+                  Visible: True
+                  Enabled: True
+                  IsAlternateState: True
+                ShowLoggedAlarms:
+                  ObjectType: ControlBarToggleSwitchPart
+                  Mapping: ShowLoggedAlarms
+                  Visible: True
+                  Enabled: True
+                  IsAlternateState: False
+                ShowLoggedAlarmsUpdated:
+                  ObjectType: ControlBarToggleSwitchPart
+                  Mapping: ShowLoggedAlarmsUpdated
+                  Visible: True
+                  Enabled: True
+                  IsAlternateState: False
+                ShowDefinedAlarms:
+                  ObjectType: ControlBarToggleSwitchPart
+                  Mapping: ShowDefinedAlarms
+                  Visible: True
+                  Enabled: True
+                  IsAlternateState: False
+                AlarmStatisticsView:
+                  ObjectType: ControlBarToggleSwitchPart
+                  Mapping: AlarmStatisticsView
+                  Visible: False
+                  Enabled: True
+                  IsAlternateState: False
+                AlarmAnnunciator:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: AlarmAnnunciator
+                  Visible: False
+                  Enabled: False
+                FirstLine:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: FirstLine
+                  Visible: True
+                  Enabled: False
+                PreviousLine:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: PreviousLine
+                  Visible: True
+                  Enabled: False
+                NextLine:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: NextLine
+                  Visible: True
+                  Enabled: False
+                LastLine:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: LastLine
+                  Visible: True
+                  Enabled: False
+                MoveToNextAcknowledgeableAlarm:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: MoveToNextAcknowledgeableAlarm
+                  Visible: False
+                  Enabled: False
+                PreviousPage:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: PreviousPage
+                  Visible: False
+                  Enabled: False
+                NextPage:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: NextPage
+                  Visible: False
+                  Enabled: False
+                SingleAcknowledgment:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: SingleAcknowledgment
+                  Visible: True
+                  Enabled: True
+                GroupAcknowledgment:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: GroupAcknowledgment
+                  Visible: True
+                  Enabled: True
+                SingleReset:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: SingleReset
+                  Visible: True
+                  Enabled: True
+                AlwaysShowRecent:
+                  ObjectType: ControlBarToggleSwitchPart
+                  Mapping: AlwaysShowRecent
+                  Visible: True
+                  Enabled: True
+                  IsAlternateState: False
+                InfoTextSetup:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: InfoTextSetup
+                  Visible: False
+                  Enabled: False
+                CommentsSetup:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: CommentsSetup
+                  Visible: False
+                  Enabled: False
+                StatisticsSetup:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: StatisticsSetup
+                  Visible: True
+                  Enabled: False
+                DisableAlarm:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: DisableAlarm
+                  Visible: False
+                  Enabled: False
+                EnableAlarm:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: EnableAlarm
+                  Visible: False
+                  Enabled: False
+                ShelveAlarm:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: ShelveAlarm
+                  Visible: False
+                  Enabled: True
+                UnshelveAlarm:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: UnshelveAlarm
+                  Visible: False
+                  Enabled: True
+                CopyLines:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: CopyLines
+                  Visible: False
+                  Enabled: False
+                TimeBaseSetup:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: TimeBaseSetup
+                  Visible: False
+                  Enabled: True
+                SelectionDisplay:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: SelectionDisplay
+                  Visible: True
+                  Enabled: True
+                SortSetup:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: SortSetup
+                  Visible: True
+                  Enabled: True
+                DisplayOptionsSetup:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: DisplayOptionsSetup
+                  Visible: False
+                  Enabled: True
+                DisabledAlarmsSetup:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: DisabledAlarmsSetup
+                  Visible: False
+                  Enabled: False
+                Export:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: Export
+                  Visible: False
+                  Enabled: True
+                SelectContext:
+                  ObjectType: ControlBarButtonPart
+                  Mapping: SelectContext
+                  Visible: False
+                  Enabled: True
+            StatusBar:
+              Elements:
+                TimeBase:
+                  ObjectType: ControlBarDisplayPart
+                  Mapping: TimeBase
+                  Visible: False
+                  Enabled: True
+                Date:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: Date
+                  Visible: False
+                  Enabled: True
+                Time:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: Time
+                  Visible: False
+                  Enabled: True
+                PendingAlarms:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: PendingAlarms
+                  Visible: False
+                  Enabled: True
+                Alarms:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: Alarms
+                  Visible: False
+                  Enabled: True
+                PendingAcknowledgeableAlarms:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: PendingAcknowledgeableAlarms
+                  Visible: True
+                  Enabled: True
+                PendingShelvedAlarms:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: PendingShelvedAlarms
+                  Visible: False
+                  Enabled: True
+                Selection:
+                  ObjectType: ControlBarDisplayPart
+                  Mapping: Selection
+                  Visible: False
+                  Enabled: True
+                DisplayOption:
+                  ObjectType: ControlBarDisplayPart
+                  Mapping: DisplayOption
+                  Visible: False
+                  Enabled: True
+                Disabled:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: Disabled
+                  Visible: False
+                  Enabled: True
+                HasPendingShelvedAlarms:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: HasPendingShelvedAlarms
+                  Visible: False
+                  Enabled: True
+                ConnectionStatus:
+                  ObjectType: ControlBarDisplayPart
+                  Mapping: ConnectionStatus
+                  Visible: True
+                  Enabled: True
+                StartTime:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: StartTime
+                  Visible: False
+                  Enabled: True
+                EndTime:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: EndTime
+                  Visible: False
+                  Enabled: True
+                CurrentContextHint:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: CurrentContextHint
+                  Visible: False
+                  Enabled: True
+                StatusText:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: StatusText
+                  Visible: False
+                  Enabled: True
+                PendingResettableAlarms:
+                  ObjectType: ControlBarLabelPart
+                  Mapping: PendingResettableAlarms
+                  Visible: False
+                  Enabled: True
+            WindowFlags: None

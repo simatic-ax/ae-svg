@@ -1,0 +1,13 @@
+#Version: 2.0
+
+UMCConfig:
+  ProjectConfig:
+    Version: 1.0
+    DomainName: UM_Domain
+    Users:
+      Admin:
+        Password: 7YwJmOsjtSy/iRPMgeia4SlfKgW22QL43ufV/QBc++86xq7J22WS+ex5pV4n0h1nhXFwHhVQ5upNNWF51b8BWuSzxWA0ntsmoLBARy9XtiMlVdUxolGHi2E3MBop31CWbQbF4rryflHvAR8nsIX5XJIoUZf1di+LB04U1q03b83tNMBTvv/9paPAPmkn0gWyU0pGG20F0q39LrnU70aTTBy2DP/BCGs5NCra29Nc1AQj/HeIR3idJz21LUGgVJkfRpWCm3RXJYYDu/Bs/41u9JtzcZ5RxOiP6Xsm1OP65jpdwALPF4OVdxrFn9BR/+NA3uvusHIcQt9Us6Fl6HRJ3g==
+        Algorithm: PBKDF2-HMAC-SHA512
+        Salt: LlN2dERNX0lCQShbNmFoRlwlW0Qv
+        Encoding: utf8
+        Iteration: 4763

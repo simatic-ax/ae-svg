@@ -1,0 +1,6 @@
+#Version: 2.0
+
+UserRoleAssociations:
+  Admin_HMI Administrator:
+    User: ProjectConfig.Admin
+    Role: HMI Administrator

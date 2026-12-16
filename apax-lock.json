@@ -1,0 +1,175 @@
+{
+  "name": "test-svg",
+  "version": "0.0.0",
+  "lockFileVersion": "2",
+  "installStrategy": "strict",
+  "root": {
+    "name": "test-svg",
+    "version": "0.0.0",
+    "dependencies": {
+      "@ue/code.elements": "^4.8.0",
+      "@ue/open.elements": "^4.3.4",
+      "@ue/es-support-packages-hmiscada-v21.0.0.0": "^7.0.0"
+    }
+  },
+  "packages": {
+    "@ue/code.elements": {
+      "name": "@ue/code.elements",
+      "version": "4.8.0",
+      "integrity": "sha512-Xc3K2T0INIxG3tx6d9uuMGdjM8436tlv/L2BXiGqCJZFc49LqvYApD6mnyALAnI0WAjERKuEZuM7UNd3SxZ4cg==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/code.elements/-/code.elements-4.8.0.tgz",
+      "dependencies": {
+        "@ue/code.elements-win-x64": "4.8.0",
+        "@ue/code.elements-linux-x64": "4.8.0"
+      }
+    },
+    "@ue/code.elements-linux-x64": {
+      "name": "@ue/code.elements-linux-x64",
+      "version": "4.8.0",
+      "integrity": "sha512-rq6cLS1hTwJ78++jcSFovx4GVs+Z1fZ/936s4ZMLPFxSp67Ns9c61h0LXhJmeB0gqhGmG5Q+Qd9ot20AsPA6Eg==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/code.elements-linux-x64/-/code.elements-linux-x64-4.8.0.tgz",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "dependencies": {
+        "@ue/unified-cli-formatter": "^2.1.1"
+      }
+    },
+    "@ue/code.elements-win-x64": {
+      "name": "@ue/code.elements-win-x64",
+      "version": "4.8.0",
+      "integrity": "sha512-WXua1adwAQBGZxoCzQ+JzZ9pIrI8kJ/Ak0YCHlzr6CZ3rXc+6/7XvalYhxD0p279DhrmPnWsWjfF2m7l8oh3lQ==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/code.elements-win-x64/-/code.elements-win-x64-4.8.0.tgz",
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "dependencies": {
+        "@ue/unified-cli-formatter": "^2.1.1"
+      }
+    },
+    "@ue/codesupportsnippets-hmiscada-v21.0.0.0": {
+      "name": "@ue/codesupportsnippets-hmiscada-v21.0.0.0",
+      "version": "1.1.1",
+      "integrity": "sha512-qUG+9IlSXNdpTjXqR6DwJxw2GljKs0Uk4wxS+z9YcgGe5ZeBMx6DiIBUizJ0s8OtLGy+oj5hWV/l/PcRCtlCrg==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/codesupportsnippets-hmiscada-v21.0.0.0/-/codesupportsnippets-hmiscada-v21.0.0.0-1.1.1.tgz",
+      "dependencies": {}
+    },
+    "@ue/customwidgets-hmiscada-v21.0.0.0": {
+      "name": "@ue/customwidgets-hmiscada-v21.0.0.0",
+      "version": "1.0.1",
+      "integrity": "sha512-hyBBjq8ztkgHiQZizcGclGMpsIONqgFspappJGMP3ZcxcWmEYvtitfm+yZXje24oVQwHTc3fIliMy4dvamjnxg==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/customwidgets-hmiscada-v21.0.0.0/-/customwidgets-hmiscada-v21.0.0.0-1.0.1.tgz",
+      "dependencies": {}
+    },
+    "@ue/es-support-packages-hmiscada-v21.0.0.0": {
+      "name": "@ue/es-support-packages-hmiscada-v21.0.0.0",
+      "version": "7.0.0",
+      "integrity": "sha512-oqJYkDv8l5hh4Ze4yArkTx7+/Qj+Fq7QcEOH0v3y0NrtTdK0nR8RPemnDGWUWzcvOg/Vgp1C/GrabpqA3zHBRQ==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/es-support-packages-hmiscada-v21.0.0.0/-/es-support-packages-hmiscada-v21.0.0.0-7.0.0.tgz",
+      "dependencies": {
+        "@ue/codesupportsnippets-hmiscada-v21.0.0.0": "1.1.1",
+        "@ue/customwidgets-hmiscada-v21.0.0.0": "1.0.1",
+        "@ue/model-hmiscada-v21.0.0.0": "7.0.0",
+        "@ue/scriptingobjectmodels-hmiscada-v21.0.0.0": "1.0.2",
+        "@ue/systemstyles-hmiscada-v21.0.0.0": "1.0.0",
+        "@ue/validationrules-hmiscada-v21.0.0.0": "1.5.0",
+        "@ue/webcctypes-hmiscada-v21.0.0.0": "1.0.2",
+        "@ue/scripting-types-hmiscada-v21.0.0.0": "1.0.0"
+      }
+    },
+    "@ue/model-hmiscada-v21.0.0.0": {
+      "name": "@ue/model-hmiscada-v21.0.0.0",
+      "version": "7.0.0",
+      "integrity": "sha512-uKjc6x+YdJB1X0uY1pa6S5kQytR4iTQ9y3/EvrAMQpO4PXy1tgEJTcsUSkf4epM10bHQFsOQ1p2u0rGCiPEOwQ==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/model-hmiscada-v21.0.0.0/-/model-hmiscada-v21.0.0.0-7.0.0.tgz",
+      "dependencies": {}
+    },
+    "@ue/open.elements": {
+      "name": "@ue/open.elements",
+      "version": "4.3.4",
+      "integrity": "sha512-tKmQa0Pbxv8TnsvaxGsI/NTudwhGeYJmclQGqM8f3lkFKXTowZHWObowhrb3ztAD3YsegbpNHc8TNDbWu+zJvQ==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/open.elements/-/open.elements-4.3.4.tgz",
+      "dependencies": {
+        "@ue/code.elements": "^3.0.0 || ^4.0.0 || ^5.0.0",
+        "@ue/unified-cli-formatter": "^2.1.0",
+        "@ue/open.elements-win-x64": "4.3.4",
+        "@ue/open.elements-linux-x64": "4.3.4"
+      }
+    },
+    "@ue/open.elements-linux-x64": {
+      "name": "@ue/open.elements-linux-x64",
+      "version": "4.3.4",
+      "integrity": "sha512-lPEHzefe2t8Xkoh3yacb6Lp7jly/5FOgW1S5+0d2in2LUELiJnwo9GG3ZYJTA9OD6LTUsKDG2eE1wEC5PHhiZw==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/open.elements-linux-x64/-/open.elements-linux-x64-4.3.4.tgz",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "dependencies": {}
+    },
+    "@ue/open.elements-win-x64": {
+      "name": "@ue/open.elements-win-x64",
+      "version": "4.3.4",
+      "integrity": "sha512-wKG+/FI3NUk9HesA3DXIEnQFq2uio6KXLCwP+gW0Y/UO41aHswrvnPGwtQsWrlnk7OysP2M8klGQQjH4CL6OCA==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/open.elements-win-x64/-/open.elements-win-x64-4.3.4.tgz",
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "dependencies": {}
+    },
+    "@ue/scripting-types-hmiscada-v21.0.0.0": {
+      "name": "@ue/scripting-types-hmiscada-v21.0.0.0",
+      "version": "1.0.0",
+      "integrity": "sha512-P5/OKmGp9agVQYXGA1rv2Up2uMGJYx0XXkrYSD6nQT+XJckrSkigMZKUOad/Vvn9rR5ce08fxJSbrzFI7SStXw==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/scripting-types-hmiscada-v21.0.0.0/-/scripting-types-hmiscada-v21.0.0.0-1.0.0.tgz",
+      "dependencies": {}
+    },
+    "@ue/scriptingobjectmodels-hmiscada-v21.0.0.0": {
+      "name": "@ue/scriptingobjectmodels-hmiscada-v21.0.0.0",
+      "version": "1.0.2",
+      "integrity": "sha512-6yuP07WtN50Vcwk2w65HZsDTz8xOfkpi0Yi47h0jSAEXVUzmXl8xuAAwnAFZKN2udSiYw0q7TCLhg34NlktFfA==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/scriptingobjectmodels-hmiscada-v21.0.0.0/-/scriptingobjectmodels-hmiscada-v21.0.0.0-1.0.2.tgz",
+      "dependencies": {}
+    },
+    "@ue/systemstyles-hmiscada-v21.0.0.0": {
+      "name": "@ue/systemstyles-hmiscada-v21.0.0.0",
+      "version": "1.0.0",
+      "integrity": "sha512-Wnnsp+u9P/ewk+TLXRuhHJdIsRcPIFy5NSuczWZ3RZRxxTGTqmrE3th5IRbVfpukQu4iXDVdRdMONC4uO1nYaQ==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/systemstyles-hmiscada-v21.0.0.0/-/systemstyles-hmiscada-v21.0.0.0-1.0.0.tgz",
+      "dependencies": {}
+    },
+    "@ue/unified-cli-formatter": {
+      "name": "@ue/unified-cli-formatter",
+      "version": "2.1.5",
+      "integrity": "sha512-TdjKHR08wX95O3qHQSabRExSVMYXCxWN8u5QzZYRkdcNtXt8t9N7gDkfFg/vNuDbfBr314htfmdp/aca0mDZ5w==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/unified-cli-formatter/-/unified-cli-formatter-2.1.5.tgz",
+      "dependencies": {}
+    },
+    "@ue/validationrules-hmiscada-v21.0.0.0": {
+      "name": "@ue/validationrules-hmiscada-v21.0.0.0",
+      "version": "1.5.0",
+      "integrity": "sha512-+FsPCU3sP9zKYyYsIfYTF7qSPPtSeybNwYhnW/4iiM6g07mYLqqPYihY6NUGOgRYFbF/M9wMxYiMkeWvwK4Rgw==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/validationrules-hmiscada-v21.0.0.0/-/validationrules-hmiscada-v21.0.0.0-1.5.0.tgz",
+      "dependencies": {}
+    },
+    "@ue/webcctypes-hmiscada-v21.0.0.0": {
+      "name": "@ue/webcctypes-hmiscada-v21.0.0.0",
+      "version": "1.0.2",
+      "integrity": "sha512-fkM90ykPXXPngHheKRk0nQUYuLA7EUCm4ZAHysqPzlME4LU6+/tbY3ITnnnaNiFPzUGJovDcj/mw4WF4a8PUKQ==",
+      "resolved": "https://registry.simatic-ax.siemens.io/@ue/webcctypes-hmiscada-v21.0.0.0/-/webcctypes-hmiscada-v21.0.0.0-1.0.2.tgz",
+      "dependencies": {}
+    }
+  },
+  "workspaces": {}
+}

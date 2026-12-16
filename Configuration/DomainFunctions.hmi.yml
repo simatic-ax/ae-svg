@@ -1,0 +1,54 @@
+#Version: 2.0
+
+DomainFunctions:
+  GlobalIDManagement:
+    Active: False
+    Extension: true
+  OpcUaCommunication:
+    Active: False
+    Extension: true
+  TagLogging:
+    Active: False
+    Extension: true
+  AlarmLogging:
+    Active: False
+    Extension: true
+  ContextLogging:
+    Active: False
+    Extension: true
+  S7Communication:
+    Active: False
+    Extension: true
+  S7PlusCommunication:
+    Active: False
+    Extension: true
+  AllenBradleyEIPCommunication:
+    Active: False
+    Extension: true
+  Distribution:
+    Active: False
+    Extension: true
+  SecureCommunication:
+    Active: False
+    Extension: true
+  SystemDiagnostics:
+    Active: False
+    Extension: true
+  ProcessDiagnostics:
+    Active: False
+    Extension: true
+  ParameterControl:
+    Active: False
+    Extension: true
+  JobScheduler:
+    Active: False
+    Extension: true
+  RTS:
+    Active: True
+    Extension: true
+  OpcUaServer:
+    Active: False
+    Extension: true
+  MqttProvider:
+    Active: False
+    Extension: true

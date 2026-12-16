@@ -1,0 +1,28 @@
+#Version: 2.0
+
+SimpleTags:
+  MyTankLevel:
+    DataType: DInt
+    InitialMaxValue: 100
+    InitialMinValue: 0
+    Alarms:
+      LowOutOfRange: 
+        ObjectType: HmiAnalogAlarm
+        Condition: 2 
+        InitialConditionValue: 0
+        SourceType: Tag
+        AlarmClass: Alarm
+        Priority: None
+        EventText: MyTextLibrary.LAlarmMessage
+      HighOutOfRange: 
+        ObjectType: HmiAnalogAlarm
+        Condition: 1 
+        InitialConditionValue: 100
+        SourceType: Tag
+        AlarmClass: Alarm
+        Priority: None
+        EventText: MyTextLibrary.HAlarmMessage
+  MyIcon_Int:
+    DataType: Int
+    InitialMaxValue: 2
+    InitialMinValue: 0

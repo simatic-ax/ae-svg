@@ -1,0 +1,4 @@
+RenderingTemplates:
+  tank:
+    TemplateFile: ./TankAnimation.svghmi
+  

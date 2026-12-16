@@ -1,0 +1,21 @@
+CustomWidgetTypes:
+  tanksvg: 
+    ObjectType: CustomWidgetType
+    RenderingTemplate: tank
+    PropertyInterface:
+      Properties:
+        ObjectType: CustomPropertyCollectionType
+        DataType:  Enum
+        Members:
+          Value:
+            ObjectType: CustomPropertyType
+            DataType: Int
+            MinValue: 0
+            MaxValue: 100
+          Icon:
+            ObjectType: CustomEnumPropertyType
+            DefaultValue: 0
+            EnumValues:
+              - NoIcon
+              - InfoIcon
+              - WarningIcon

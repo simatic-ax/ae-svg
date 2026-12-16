@@ -1,0 +1,20 @@
+#Version: 2.0
+
+TextLibraries:
+  MyTextLibrary:
+    Type: Text
+    Languages:
+    - en-US
+    DefaultLanguage: en-US
+    Entries:
+      Welcome:
+        Text: 'SIMATIC UE Application example: Using custom SVG'
+      WaterLevel: 
+        Text: 'Water Level:'
+      AppControl:
+        Text:
+        - Application Control
+      HAlarmMessage: 
+        Text: 'Water level too high - immediate attention required'
+      LAlarmMessage: 
+        Text: 'Water level too low - immediate attention required'

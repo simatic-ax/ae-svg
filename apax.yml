@@ -1,0 +1,31 @@
+name: "test-svg"
+version: 0.0.0
+type: generic
+#Description 
+description: Integration and dynamic control of SVG graphics in Unified Elements.
+dependencies:
+  "@ue/code.elements": ^4.8.0
+  "@ue/open.elements": ^4.3.4
+  "@ue/es-support-packages-hmiscada-v21.0.0.0": ^7.0.0
+scripts:
+  # Full download (stop runtime, download, restart)
+  fulldownload:
+    - apax dm prepare-download
+    - apax dm stop-runtime --unsecure --stop-any || echo "Warning - There is no active runtime or it could not be stopped."
+    - apax dm download --unsecure
+    - apax dm start-runtime --unsecure
+  # Delta download (faster — only changed content, requires at least one prior full download)
+  delta:
+    - apax dm prepare-download --delta
+    - apax dm download --unsecure --delta
+
+  # Compile only (no download)
+  compile: apax dm prepare-download
+
+  # Download to a portable offline archive
+  offline:
+    - apax dm prepare-download
+    - apax dm download --portable
+
+  # Update Domain Functions
+  updatedomainf: apax dm update-domain-functions

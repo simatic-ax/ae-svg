@@ -1,0 +1,15 @@
+#Version: 2.0
+
+FontDescLibraries:
+  HmiScreenItemsFontLibrary:
+    Type: Text
+    Languages:
+    - en-US
+    DefaultLanguage: en-US
+    Entries:
+      normaltext:
+        FontDescription:
+        - Siemens Sans;16;0;0;0;400
+      title:
+        FontDescription:
+        - Siemens Sans;25;0;0;0;400

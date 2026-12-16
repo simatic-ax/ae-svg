@@ -1,0 +1,5 @@
+ScreenWindowLayouts:
+  MyScreenWindowLayout:
+    Items:
+      TopLevelScreenWindow:
+        Screen: Home
